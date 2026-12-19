@@ -9,7 +9,7 @@ RUN composer install --no-dev --no-interaction --prefer-dist \
 FROM node:22-alpine AS assets
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci
+RUN npm install
 COPY --from=vendor /app/vendor ./vendor
 COPY vite.config.js ./
 COPY resources ./resources
