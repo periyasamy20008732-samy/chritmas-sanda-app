@@ -16,16 +16,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $names = ['sai', 'sai', 'sai'];
+        $names = ['sai', 'nandhini', 'sai'];
 
         foreach ($names as $i => $name) {
-            User::create([
-                'name' => $name,
-                'email' => strtolower($name).'@test.com',
-                'employee_code' => 'EMP00'.($i + 1),
-                'sanda_id' => 'S'.($i + 1),
-                'password' => Hash::make('password'),
-            ]);
+            User::updateOrCreate(
+                ['employee_code' => 'EMP00'.($i + 1)],
+                [
+                    'name' => $name,
+                    'email' => strtolower($name).'@test.com',
+                    'sanda_id' => 'S'.($i + 1),
+                    'password' => Hash::make('123456'),
+                ]
+            );
         }
     }
 }
