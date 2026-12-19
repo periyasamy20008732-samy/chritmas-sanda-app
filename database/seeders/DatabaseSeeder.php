@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $names = ['Arun', 'Bala', 'Charan', 'Deepa', 'Eswar'];
+        $names = ['sai', 'sai', 'sai'];
 
         foreach ($names as $i => $name) {
             User::create([
