@@ -12,7 +12,12 @@ class SandaController extends Controller
     // Select Sanda page: all employees except the logged-in person
     public function create(Request $request)
     {
-        $employees = User::where('id', '!=', $request->user()->id)
+        if (Sanda::where('user_id', $request->user()->id)->exists()) {
+            return redirect()->route('sanda.view')
+                ->with('info', 'You have already selected a Sanda.');
+        }
+
+        $employees = User::where('id', '!=', $request->user()->id)->where('role', 'employee')
             ->orderBy('name')
             ->get(['id', 'name', 'employee_code']);
 
@@ -21,6 +26,11 @@ class SandaController extends Controller
 
     public function store(Request $request)
     {
+        if (Sanda::where('user_id', $request->user()->id)->exists()) {
+            return redirect()->route('sanda.view')
+                ->with('info', 'You have already selected a Sanda.');
+        }
+
         $data = $request->validate([
             'employee_id' => [
                 'required',

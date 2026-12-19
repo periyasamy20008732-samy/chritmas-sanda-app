@@ -18,32 +18,41 @@
     <form method="POST" action="{{ route('sanda.store') }}">
         @csrf
 
-        <div class="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            @foreach ($employees as $emp)
-                <label class="relative block cursor-pointer">
-                    <input type="radio" name="employee_id" value="{{ $emp->id }}" class="emp-radio peer sr-only">
+       <div class="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+    @foreach ($employees as $emp)
+        <label class="relative block cursor-pointer">
+            <input
+                type="radio"
+                name="employee_id"
+                value="{{ $emp->id }}"
+                class="emp-radio peer sr-only"
+            >
 
-                    <div class="flex items-center gap-3 rounded-2xl border-2 border-gray-200 bg-white p-3.5 transition
-                                hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-lg
-                                peer-checked:border-indigo-500 peer-checked:bg-indigo-50 peer-checked:shadow-lg
-                                peer-focus-visible:ring-4 peer-focus-visible:ring-amber-400
-                                peer-disabled:cursor-not-allowed peer-disabled:opacity-40 peer-disabled:grayscale">
+            <div class="flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-gray-200 bg-white p-5 transition
+                        hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-lg
+                        peer-checked:border-indigo-500 peer-checked:bg-indigo-50 peer-checked:shadow-lg
+                        peer-focus-visible:ring-4 peer-focus-visible:ring-amber-400
+                        peer-disabled:cursor-not-allowed peer-disabled:opacity-40 peer-disabled:grayscale">
 
-                        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-lg font-bold text-white"
-                             style="background: {{ $colors[$loop->index % count($colors)] }}">
-                            {{ mb_strtoupper(mb_substr($emp->name, 0, 1)) }}
-                        </div>
+                {{-- Gift Icon --}}
+                <div class="flex h-14 w-14 items-center justify-center rounded-full bg-indigo-100 text-3xl">
+                    🎁
+                </div>
 
-                        <div>
-                            <div class="font-semibold">{{ $emp->name }}</div>
-                            <div class="text-sm text-gray-500">{{ $emp->employee_code }}</div>
-                        </div>
-                    </div>
+                {{-- Number --}}
+                <div class="text-lg font-bold text-indigo-600">
+                    {{ $loop->iteration }}
+                </div>
 
-                    <span class="absolute right-4 top-1/2 hidden h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-indigo-500 text-sm text-white peer-checked:flex">✓</span>
-                </label>
-            @endforeach
-        </div>
+            </div>
+
+            {{-- Tick mark --}}
+            <span class="absolute right-3 top-3 hidden h-6 w-6 items-center justify-center rounded-full bg-indigo-500 text-sm text-white peer-checked:flex">
+                ✓
+            </span>
+        </label>
+    @endforeach
+</div>
 
         <div class="flex flex-wrap gap-3">
             <button type="button" id="resetBtn"

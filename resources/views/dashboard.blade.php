@@ -23,18 +23,20 @@
 </div>
 
 <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    @if ($mySandas === 0)
     <a href="{{ route('sanda.select') }}"
        class="rounded-2xl bg-white p-6 shadow transition hover:-translate-y-1 hover:shadow-xl">
         <div class="text-3xl">✅</div>
         <h3 class="mt-2 text-lg font-bold">Select Sanda</h3>
         <p class="text-sm text-gray-500">Choose an employee and save.</p>
     </a>
-
+    @else
     <a href="{{ route('sanda.view') }}"
        class="rounded-2xl bg-white p-6 shadow transition hover:-translate-y-1 hover:shadow-xl">
         <div class="text-3xl">📋</div>
         <h3 class="mt-2 text-lg font-bold">View Sanda</h3>
         <p class="text-sm text-gray-500">See your saved selections.</p>
     </a>
+    @endif
 </div>
 @endsection

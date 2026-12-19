@@ -3,6 +3,12 @@
 
 @section('content')
 
+@if (session('info'))
+    <div class="mb-4 rounded-xl bg-indigo-100 px-4 py-3 text-sm text-indigo-700">
+        {{ session('info') }}
+    </div>
+@endif
+
 @if (session('success'))
     <div class="mb-4 rounded-xl bg-emerald-100 px-4 py-3 text-sm text-emerald-700">
         {{ session('success') }}
@@ -11,10 +17,12 @@
 
 <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
     <h2 class="text-xl font-bold">My Sanda List</h2>
+    @if ($sandas->total() === 0)
     <a href="{{ route('sanda.select') }}"
        class="rounded-xl bg-[linear-gradient(135deg,#6366f1,#ec4899)] px-4 py-2 text-sm font-semibold text-white transition hover:shadow-lg">
         + Select Sanda
     </a>
+    @endif
 </div>
 
 <div class="overflow-hidden rounded-2xl bg-white shadow">

@@ -12,9 +12,11 @@
 @php
     $menu = [
         ['route' => 'dashboard',     'label' => 'Dashboard',    'icon' => '🏠'],
-        ['route' => 'sanda.select',  'label' => 'Select Sanda', 'icon' => '✅'],
-        ['route' => 'sanda.view',    'label' => 'View Sanda',   'icon' => '📋'],
     ];
+    $hasSanda = \App\Models\Sanda::where('user_id', auth()->id())->exists();
+    $menu[] = $hasSanda
+        ? ['route' => 'sanda.view', 'label' => 'View Sanda', 'icon' => '📋']
+        : ['route' => 'sanda.select', 'label' => 'Select Sanda', 'icon' => '✅'];
 @endphp
 
 {{-- dark overlay (mobile only) --}}
