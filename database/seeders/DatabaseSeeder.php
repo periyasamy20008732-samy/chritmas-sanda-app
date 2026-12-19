@@ -11,12 +11,9 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        $names = ['sai', 'nandhini', 'sai'];
+        $names = ['sai', 'nandhini'];
 
         foreach ($names as $i => $name) {
             User::updateOrCreate(
