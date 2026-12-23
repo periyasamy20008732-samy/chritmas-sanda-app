@@ -9,6 +9,5 @@ sed -i "s/<VirtualHost \*:80>/<VirtualHost *:${PORT}>/" /etc/apache2/sites-avail
 php artisan config:cache
 php artisan view:cache
 
-fi
 
 exec apache2-foreground
