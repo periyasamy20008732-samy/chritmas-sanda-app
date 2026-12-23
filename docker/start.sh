@@ -8,11 +8,7 @@ sed -i "s/<VirtualHost \*:80>/<VirtualHost *:${PORT}>/" /etc/apache2/sites-avail
 
 php artisan config:cache
 php artisan view:cache
-php artisan migrate --force
 
-# first deploy only: set RUN_SEED=true in Render, then remove it
-if [ "${RUN_SEED}" = "true" ]; then
-    php artisan db:seed --force
 fi
 
 exec apache2-foreground
