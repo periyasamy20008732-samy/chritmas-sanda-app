@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
                 [
                     'name' => $name,
                     'email' => strtolower($name).'@test.com',
+                    'mobile' => '8925167743',
                     'sanda_id' => 'S'.($i + 1),
                     'password' => Hash::make('123456'),
                 ]
