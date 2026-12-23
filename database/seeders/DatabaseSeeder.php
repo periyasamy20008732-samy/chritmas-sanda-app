@@ -13,7 +13,7 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        $names = ['sai', 'nandhini'];
+        $names = ['samy', 'aathi', 'vignesh', 'karthik', 'praveen', 'arun', 'suresh', 'rajesh', 'kumar', 'mani'];
 
         foreach ($names as $i => $name) {
             User::updateOrCreate(
