@@ -15,6 +15,12 @@
     </div>
 @endif
 
+@if (session('warning'))
+    <div class="mb-4 rounded-xl bg-amber-100 px-4 py-3 text-sm text-amber-700">
+        {{ session('warning') }}
+    </div>
+@endif
+
 <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
     <h2 class="text-xl font-bold">My Sanda List</h2>
     @if ($sandas->total() === 0)

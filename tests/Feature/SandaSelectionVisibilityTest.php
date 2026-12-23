@@ -2,9 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Mail\SandaSelected;
 use App\Models\Sanda;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class SandaSelectionVisibilityTest extends TestCase
@@ -52,5 +54,25 @@ class SandaSelectionVisibilityTest extends TestCase
             ->assertRedirect(route('sanda.view'));
 
         $this->assertSame(1, Sanda::where('user_id', $user->id)->count());
+    }
+
+    public function test_selecting_a_sanda_sends_notification_email(): void
+    {
+        Mail::fake();
+
+        $user = User::factory()->create(['employee_code' => 'EMP001']);
+        $employee = User::factory()->create([
+            'employee_code' => 'EMP002',
+            'email' => 'employee@example.com',
+        ]);
+
+        $this->actingAs($user)
+            ->post(route('sanda.store'), ['employee_id' => $employee->id])
+            ->assertRedirect(route('sanda.view'))
+            ->assertSessionHas('success');
+
+        Mail::assertSent(SandaSelected::class, function (SandaSelected $mail) use ($employee) {
+            return $mail->hasTo($employee->email);
+        });
     }
 }
