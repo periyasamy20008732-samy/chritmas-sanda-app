@@ -37,6 +37,9 @@ return [
     'brevo' => [
         'api_key' => env('BREVO_API_KEY'),
         'sms_sender' => env('BREVO_SMS_SENDER', 'MyCompany'),
+        'sender_email' => env('MAIL_FROM_ADDRESS'),
+        'sender_name' => env('MAIL_FROM_NAME', 'New Year Wishes'),
+        'sender_name' => 'PS Wishing App',
     ],
 
 ];
